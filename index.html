@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TAMモトジム計算機</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,98 +27,88 @@
     background: var(--bg);
     color: var(--text);
     font-family: 'Oswald', sans-serif;
+    height: 100%;
   }
   body {
-    max-width: 560px;
+    max-width: 480px;
     margin: 0 auto;
-    padding: 0 0 60px;
-    min-height: 100vh;
-    background-image:
-      repeating-linear-gradient(45deg, #000 0 10px, #0a0a0c 10px 20px);
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-image: repeating-linear-gradient(45deg, #000 0 10px, #0a0a0c 10px 20px);
     background-size: 100% 6px;
-    background-position: top left;
   }
   .flagbar {
-    height: 6px;
+    height: 3px;
     width: 100%;
-    background: repeating-linear-gradient(90deg, var(--text) 0 14px, var(--bg) 14px 28px);
+    flex-shrink: 0;
+    background: repeating-linear-gradient(90deg, var(--text) 0 12px, var(--bg) 12px 24px);
   }
-  header {
-    padding: 32px 20px 20px;
-    position: relative;
+  .content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px 14px 10px;
+    gap: 6px;
   }
-  .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: var(--red);
-    font-weight: 700;
-    margin: 0 0 6px;
-  }
+  header { padding: 4px 2px 0; flex-shrink: 0; }
   h1 {
-    font-size: 34px;
+    font-size: clamp(16px, 5vh, 22px);
     font-weight: 700;
     letter-spacing: 0.01em;
     text-transform: uppercase;
     margin: 0;
     font-style: italic;
-    line-height: 1;
+    line-height: 1.1;
   }
-  h1 span {
-    color: var(--yellow);
-  }
+  h1 span { color: var(--yellow); }
   .subhead {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: #c8c9cf;
-    margin: 10px 0 0;
+    font-size: clamp(9px, 1.7vh, 11px);
+    color: #b7b8bd;
+    margin: 3px 0 0;
     font-weight: 500;
-    letter-spacing: 0.02em;
   }
   .panel {
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 4px;
-    margin: 0 20px 16px;
-    padding: 20px;
+    padding: 10px 12px;
     position: relative;
+    flex-shrink: 0;
   }
   .panel::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
     background: var(--red);
     border-radius: 4px 0 0 4px;
   }
   .field-label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.15em;
+    font-size: clamp(9px, 1.6vh, 11px);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--yellow);
     font-weight: 700;
-    margin: 0 0 10px;
+    margin: 0 0 4px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
-  .field-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
+  .field-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   .time-row {
     display: grid;
     grid-template-columns: 1fr auto 1fr auto 1fr auto;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 22px;
+    gap: 4px;
+    margin-bottom: 6px;
   }
-  .time-row:last-of-type { margin-bottom: 28px; }
+  .time-row:last-of-type { margin-bottom: 0; }
   .time-row input {
     width: 100%;
     background: var(--panel-2);
@@ -126,86 +116,58 @@
     border-radius: 3px;
     color: var(--text);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 20px;
+    font-size: clamp(13px, 2.6vh, 17px);
     font-weight: 600;
     text-align: center;
-    padding: 10px 2px;
-    -moz-appearance: textfield;
+    padding: clamp(3px, 0.9vh, 6px) 2px;
   }
   .time-row input::-webkit-outer-spin-button,
-  .time-row input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .time-row input:focus {
-    outline: none;
-    border-color: var(--yellow);
-  }
+  .time-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .time-row input:focus { outline: none; border-color: var(--yellow); }
   .time-row span {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-size: clamp(9px, 1.6vh, 11px);
     color: #c8c9cf;
-    text-transform: uppercase;
     font-weight: 600;
   }
-  button {
-    width: 100%;
-    padding: 16px;
-    background: var(--red);
-    color: #fff;
-    border: none;
-    border-radius: 3px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-style: italic;
-    cursor: pointer;
-  }
-  button:hover { background: #ff1a10; }
-  button:active { transform: scale(0.99); }
-  .start-btn-wrap {
-    display: flex;
-    justify-content: center;
-    margin: 4px 0 20px;
-  }
+  .start-btn-wrap { display: flex; justify-content: center; align-items: center; flex-shrink: 0; margin: 2px 0; }
   #calcBtn {
-    width: 108px;
-    height: 108px;
+    width: clamp(48px, 9vh, 62px);
+    height: clamp(48px, 9vh, 62px);
     padding: 0;
     border-radius: 50%;
     background: radial-gradient(circle at 50% 38%, #2a2b2f 0%, #17181b 55%, #0d0d0f 100%);
     border: 3px solid #3a3b40;
-    box-shadow: inset 0 2px 4px rgba(255,255,255,0.06), inset 0 -6px 10px rgba(0,0,0,0.6), 0 0 0 5px #0a0a0c, 0 0 18px rgba(225,6,0,0.35);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.06), inset 0 -4px 8px rgba(0,0,0,0.6), 0 0 0 4px #0a0a0c, 0 0 12px rgba(225,6,0,0.35);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 2px;
+    cursor: pointer;
   }
-  #calcBtn:hover { background: radial-gradient(circle at 50% 38%, #34363b 0%, #1c1d20 55%, #0d0d0f 100%); }
   #calcBtn:active { transform: scale(0.96); }
   #calcBtn svg {
-    width: 26px;
-    height: 26px;
+    width: clamp(14px, 2.6vh, 18px);
+    height: clamp(14px, 2.6vh, 18px);
     stroke: var(--red);
-    filter: drop-shadow(0 0 4px rgba(225,6,0,0.7));
+    filter: drop-shadow(0 0 3px rgba(225,6,0,0.7));
   }
   #calcBtn .label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
+    font-size: clamp(6px, 1.1vh, 8px);
+    letter-spacing: 0.1em;
     color: #d8d8dc;
     font-weight: 600;
   }
   .error {
     display: none;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: clamp(9px, 1.5vh, 11px);
     color: var(--red);
-    margin: 10px 0 0;
+    margin: 2px 0 0;
     text-align: center;
+    flex-shrink: 0;
   }
   .board {
     display: grid;
@@ -215,33 +177,25 @@
     border: 1px solid var(--line);
     border-radius: 4px;
     overflow: hidden;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
-  .board .cell {
-    background: var(--panel-2);
-    padding: 14px 10px;
-    text-align: center;
-  }
+  .board .cell { background: var(--panel-2); padding: clamp(4px, 1vh, 8px) 6px; text-align: center; }
   .board .cell .k {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    font-size: clamp(7px, 1.2vh, 9px);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-faint);
-    margin: 0 0 6px;
+    margin: 0 0 2px;
   }
   .board .cell .v {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 22px;
+    font-size: clamp(13px, 2.4vh, 17px);
     font-weight: 700;
     margin: 0;
   }
   .board .cell.accent .v { color: var(--yellow); }
-  .class-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
+  .class-list { display: flex; flex-direction: column; gap: 4px; }
   .class-row {
     display: grid;
     grid-template-columns: 3px 1fr auto;
@@ -251,28 +205,28 @@
     border-radius: 3px;
     overflow: hidden;
   }
-  .class-row .tab { height: 100%; min-height: 44px; }
+  .class-row .tab { align-self: stretch; }
   .class-row .body {
-    padding: 8px 12px;
+    padding: 3px 8px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: clamp(8px, 1.4vh, 10px);
     color: var(--text-dim);
+    line-height: 1.4;
   }
   .class-row .body .name {
     font-family: 'Oswald', sans-serif;
-    font-size: 14px;
+    font-size: clamp(9px, 1.6vh, 12px);
     font-weight: 600;
     color: var(--text);
     text-transform: uppercase;
     font-style: italic;
-    margin: 0 0 2px;
   }
   .class-row .status {
-    padding: 0 14px;
+    padding: 0 8px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: clamp(8px, 1.3vh, 10px);
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   .status.ok { color: var(--green); }
@@ -280,11 +234,7 @@
   .tab.b { background: #4a9eff; }
   .tab.c1 { background: #1a7a3c; }
   .tab.c2 { background: #4ade80; }
-  .meta-row {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 12px;
-  }
+  .meta-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
   .meta-row input {
     width: 100%;
     background: var(--panel-2);
@@ -292,48 +242,44 @@
     border-radius: 3px;
     color: var(--text);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
+    font-size: clamp(10px, 1.8vh, 12px);
     font-weight: 500;
-    padding: 10px 10px;
+    padding: clamp(4px, 1vh, 7px) 8px;
   }
-  .meta-row input:focus {
-    outline: none;
-    border-color: var(--yellow);
-  }
-  .meta-row input::placeholder {
-    color: var(--text-faint);
-  }
+  .meta-row input:focus { outline: none; border-color: var(--yellow); }
+  .meta-row input::placeholder { color: var(--text-faint); }
 </style>
 </head>
 <body>
 
 <div class="flagbar"></div>
 
-<header>
-  <p class="eyebrow">LAP TIME ANALYZER</p>
-  <h1>TAM<span>モトジム</span>計算機</h1>
-  <p class="subhead">TOP TIMEとMY TIMEを入力しCALCULATEボタンを押せ！</p>
-</header>
+<div class="content">
+  <header>
+    <h1>TAM<span>モトジム</span>計算機</h1>
+    <p class="subhead">TOP TIMEとMY TIMEを入力しCALCULATEボタンを押せ！</p>
+  </header>
 
-<div class="panel">
-  <p class="field-label">Top time</p>
-  <div class="time-row">
-    <input id="topMin" type="number" min="0">
-    <span>分</span>
-    <input id="topSec" type="number" min="0" max="59">
-    <span>秒</span>
-    <input id="topMs" type="number" min="0" max="999">
-    <span>ms</span>
-  </div>
+  <div class="panel">
+    <p class="field-label">Top time</p>
+    <div class="time-row">
+      <input id="topMin" type="number" min="0">
+      <span>分</span>
+      <input id="topSec" type="number" min="0" max="59">
+      <span>秒</span>
+      <input id="topMs" type="number" min="0" max="999">
+      <span>ms</span>
+    </div>
 
-  <p class="field-label">My time</p>
-  <div class="time-row">
-    <input id="myMin" type="number" min="0">
-    <span>分</span>
-    <input id="mySec" type="number" min="0" max="59">
-    <span>秒</span>
-    <input id="myMs" type="number" min="0" max="999">
-    <span>ms</span>
+    <p class="field-label" style="margin-top:8px;">My time</p>
+    <div class="time-row">
+      <input id="myMin" type="number" min="0">
+      <span>分</span>
+      <input id="mySec" type="number" min="0" max="59">
+      <span>秒</span>
+      <input id="myMs" type="number" min="0" max="999">
+      <span>ms</span>
+    </div>
   </div>
 
   <div class="start-btn-wrap">
@@ -343,26 +289,21 @@
     </button>
   </div>
   <p class="error" id="errorMsg">タイムを正しく入力してください</p>
-</div>
 
-<div class="panel" id="resultArea">
-  <p class="field-label">Result</p>
-  <div class="board">
-    <div class="cell accent"><p class="k">トップ比</p><p class="v" id="pctOut">-</p></div>
-    <div class="cell"><p class="k">差(秒)</p><p class="v" id="diffOut">-</p></div>
-    <div class="cell"><p class="k">クラス</p><p class="v" id="rateOut">-</p></div>
+  <div class="panel" id="resultArea">
+    <p class="field-label">Result</p>
+    <div class="board">
+      <div class="cell accent"><p class="k">トップ比</p><p class="v" id="pctOut">-</p></div>
+      <div class="cell"><p class="k">差(秒)</p><p class="v" id="diffOut">-</p></div>
+      <div class="cell"><p class="k">クラス</p><p class="v" id="rateOut">-</p></div>
+    </div>
+    <div class="class-list" id="classList">
+      <div class="class-row"><div class="tab b"></div><div class="body"><p class="name">B級 &middot; 105%</p><span>基準 -　差 -</span></div><div class="status ng">-</div></div>
+      <div class="class-row"><div class="tab c1"></div><div class="body"><p class="name">C1級 &middot; 110%</p><span>基準 -　差 -</span></div><div class="status ng">-</div></div>
+      <div class="class-row"><div class="tab c2"></div><div class="body"><p class="name">C2級 &middot; 115%</p><span>基準 -　差 -</span></div><div class="status ng">-</div></div>
+    </div>
   </div>
 
-  <p class="field-label" style="margin-top:20px;">Class targets</p>
-  <div class="class-list" id="classList">
-    <div class="class-row"><div class="tab b"></div><div class="body"><p class="name">B級 &middot; 105%</p><span>基準 -　差 -</span></div><div class="status ng">-</div></div>
-    <div class="class-row"><div class="tab c1"></div><div class="body"><p class="name">C1級 &middot; 110%</p><span>基準 -　差 -</span></div><div class="status ng">-</div></div>
-    <div class="class-row"><div class="tab c2"></div><div class="body"><p class="name">C2級 &middot; 115%</p><span>基準 -　差 -</span></div><div class="status ng">-</div></div>
-  </div>
-</div>
-
-<div class="panel">
-  <p class="field-label">Event info</p>
   <div class="meta-row">
     <input id="eventDate" type="date">
     <input id="eventName" type="text" placeholder="大会名を入力">
